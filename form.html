@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Basic Exam Registration Form</title>
+  <!-- No CSS frameworks, no JavaScript logic – pure HTML structural form.
+       Simple inline styles for clean visual appearance and responsiveness. -->
+  <style>
+    /* ----- basic reset & typography (only for visual clarity, no functional logic) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef2f7;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* simple card container */
+    .form-card {
+      max-width: 880px;
+      width: 100%;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    /* header */
+    .form-header {
+      background: #1e3a5f;
+      padding: 1.6rem 2rem;
+      color: white;
+    }
+
+    .form-header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-header p {
+      opacity: 0.85;
+      font-size: 0.9rem;
+    }
+
+    /* form body */
+    .form-body {
+      padding: 2rem 2rem 2rem 2rem;
+    }
+
+    /* two-column grid for desktop */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* full width fields span both columns */
+    .full-width {
+      grid-column: span 2;
+    }
+
+    /* field group styling */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.25rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1e2f41;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .required {
+      color: #c7362b;
+      font-size: 1rem;
+    }
+
+    input, select, textarea {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #dce3ec;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #ffffff;
+      transition: 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #1e3a5f;
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.15);
+    }
+
+    /* radio and checkbox groups */
+    .options-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+      margin-top: 0.2rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: normal;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .option-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: #1e3a5f;
+      margin: 0;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .hint-text {
+      font-size: 0.7rem;
+      color: #5f6f87;
+      margin-top: 0.2rem;
+    }
+
+    hr {
+      margin: 0.8rem 0 1rem;
+      border: 0;
+      height: 1px;
+      background: #e4eaf2;
+    }
+
+    /* button area */
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 2rem;
+      border-top: 1px solid #eef2f8;
+      padding-top: 1.8rem;
+    }
+
+    button {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      background: #f0f4fa;
+      color: #1f3a57;
+      transition: all 0.2s;
+    }
+
+    button[type="submit"] {
+      background: #1e3a5f;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    button[type="submit"]:hover {
+      background: #0f2c48;
+      transform: translateY(-1px);
+    }
+
+    button[type="reset"]:hover {
+      background: #e4eaf2;
+    }
+
+    /* responsive */
+    @media (max-width: 680px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .full-width {
+        grid-column: span 1;
+      }
+      .form-body {
+        padding: 1.5rem;
+      }
+      .form-header h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* subtle note style */
+    .info-badge {
+      background: #f8fafd;
+      border-radius: 18px;
+      padding: 0.7rem 1rem;
+      margin-top: 0.8rem;
+      font-size: 0.75rem;
+      color: #2c4c7c;
+      text-align: center;
+      border: 1px solid #e2edf7;
+    }
+  </style>
+</head>
+<body>
+<div class="form-card">
+  <div class="form-header">
+    <h1>📝 Exam Registration Form</h1>
+    <p>Fill in your details to register for the upcoming national examination.</p>
+  </div>
+  <div class="form-body">
+    <!-- 
+      This is a pure HTML form with essential fields.
+      method="post" and action="#" will handle submission traditionally.
+      No JavaScript validation logic — relies on HTML5 attributes like required, type, etc.
+    -->
+    <form action="#" method="post" id="examRegistrationForm">
+      <!-- 2 column row: name + father name example -->
+      <div class="form-row">
+        <!-- Full Name -->
+        <div class="field-group">
+          <label>Full Name <span class="required">*</span></label>
+          <input type="text" name="fullname" placeholder="e.g. Priya Sharma" required autocomplete="name">
+        </div>
+        <!-- Date of Birth -->
+        <div class="field-group">
+          <label>Date of Birth <span class="required">*</span></label>
+          <input type="date" name="dob" required>
+        </div>
+      </div>
+
+      <!-- second row: Email + Phone -->
+      <div class="form-row">
+        <div class="field-group">
+          <label>Email Address <span class="required">*</span></label>
+          <input type="email" name="email" placeholder="student@example.com" required autocomplete="email">
+        </div>
+        <div class="field-group">
+          <label>Phone Number <span class="required">*</span></label>
+          <input type="tel" name="phone" placeholder="9876543210" pattern="[0-9]{10}" title="10 digit mobile number" required autocomplete="tel">
+          <div class="hint-text">Enter 10-digit mobile number</div>
+        </div>
+      </div>
+
+      <!-- Gender + Category (dropdown) row -->
+      <div class="form-row">
+        <!-- Gender with radio buttons -->
+        <div class="field-group">
+          <label>Gender <span class="required">*</span></label>
+          <div class="options-group">
+            <label class="option-item">
+              <input type="radio" name="gender" value="Male" required> Male
+            </label>
+            <label class="option-item">
+              <input type="radio" name="gender" value="Female"> Female
+            </label>
+            <label class="option-item">
+              <input type="radio" name="gender" value="Other"> Other
+            </label>
+          </div>
+        </div>
+        <!-- Category / Reservation (dropdown) -->
+        <div class="field-group">
+          <label>Category <span class="required">*</span></label>
+          <select name="category" required>
+            <option value="" disabled selected>-- Select category --</option>
+            <option value="General">General</option>
+            <option value="OBC">OBC</option>
+            <option value="SC">SC</option>
+            <option value="ST">ST</option>
+            <option value="EWS">EWS</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Exam selection & preferred city row -->
+      <div class="form-row">
+        <div class="field-group">
+          <label>Select Examination <span class="required">*</span></label>
+          <select name="exam" required>
+            <option value="" disabled selected>-- Choose exam --</option>
+            <option value="JEE Main 2025">JEE Main 2025</option>
+            <option value="NEET UG 2025">NEET UG 2025</option>
+            <option value="BITSAT 2025">BITSAT 2025</option>
+            <option value="CUET 2025">CUET 2025</option>
+            <option value="GATE 2025">GATE 2025</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Preferred Exam City <span class="required">*</span></label>
+          <input type="text" name="examCity" placeholder="e.g. Delhi, Mumbai, Bengaluru" required>
+        </div>
+      </div>
+
+      <!-- Address (full width) -->
+      <div class="field-group full-width">
+        <label>Postal Address <span class="required">*</span></label>
+        <textarea name="address" rows="2" placeholder="Street, City, PIN code" required></textarea>
+      </div>
+
+      <!-- Parent/Guardian name + relation (optional but added for realism) -->
+      <div class="form-row">
+        <div class="field-group">
+          <label>Guardian's Name</label>
+          <input type="text" name="guardian" placeholder="Father / Mother name">
+        </div>
+        <div class="field-group">
+          <label>Relation with Guardian</label>
+          <input type="text" name="relation" placeholder="e.g. Father, Mother">
+        </div>
+      </div>
+
+      <!-- 12th / Qualifying details -->
+      <div class="form-row">
+        <div class="field-group">
+          <label>Qualifying Exam (12th / Equivalent) <span class="required">*</span></label>
+          <input type="text" name="qualification" placeholder="e.g. CBSE, State Board, ISC" required>
+        </div>
+        <div class="field-group">
+          <label>Year of Passing <span class="required">*</span></label>
+          <input type="number" name="passingYear" min="2020" max="2026" step="1" placeholder="2024 / 2025" required>
+        </div>
+      </div>
+
+      <!-- Photo ID proof type + ID number (basic) -->
+      <div class="form-row">
+        <div class="field-group">
+          <label>ID Proof Type <span class="required">*</span></label>
+          <select name="idType" required>
+            <option value="" disabled selected>-- Select ID --</option>
+            <option value="Aadhaar">Aadhaar Card</option>
+            <option value="PAN">PAN Card</option>
+            <option value="Passport">Passport</option>
+            <option value="Voter ID">Voter ID</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>ID Number <span class="required">*</span></label>
+          <input type="text" name="idNumber" placeholder="Enter valid ID number" required>
+          <div class="hint-text">As per official documents</div>
+        </div>
+      </div>
+
+      <!-- Additional remarks / special request (optional) full width -->
+      <div class="field-group full-width">
+        <label>Special Accommodation / Remarks (Optional)</label>
+        <textarea name="remarks" rows="2" placeholder="Any medical conditions, disability support, or special requests..."></textarea>
+        <div class="hint-text">We'll try our best to provide necessary assistance.</div>
+      </div>
+
+      <!-- Terms and Conditions Checkbox (required) -->
+      <div class="field-group full-width">
+        <div class="options-group" style="gap: 0.8rem;">
+          <label class="option-item">
+            <input type="checkbox" name="terms" value="accepted" required>
+            I hereby confirm that all the information provided is accurate and I agree to abide by the exam rules & regulations. <span class="required">*</span>
+          </label>
+        </div>
+        <div class="hint-text">Registration is subject to verification.</div>
+      </div>
+
+      <!-- Hidden field for form submission context (no js, just hidden) -->
+      <input type="hidden" name="formType" value="exam_registration_basic">
+
+      <!-- Action Buttons: Submit & Reset (pure HTML behavior) -->
+      <div class="form-actions">
+        <button type="reset">Clear Form</button>
+        <button type="submit">Register for Exam</button>
+      </div>
+
+      <!-- simple informative note (no js, just info) -->
+      <div class="info-badge">
+        ⚡ All fields marked with <strong class="required">*</strong> are mandatory. After submission, a confirmation will be sent to your email.
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
+</body>
+</html>

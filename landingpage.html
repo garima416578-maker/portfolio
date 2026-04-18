@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Landing Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      background: #333;
+      color: #fff;
+      padding: 1rem 0;
+      text-align: center;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .hero {
+      background: #f4f4f4;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .hero h1 {
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: #555;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #333;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .features {
+      display: flex;
+      justify-content: space-around;
+      padding: 40px 20px;
+    }
+    .feature {
+      max-width: 300px;
+      text-align: center;
+    }
+    footer {
+      background: #333;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 20px;
+    }
+    @media(max-width: 768px) {
+      .features {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>My Brand</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Welcome to My Landing Page</h1>
+  <p>Build something amazing with this simple template.</p>
+  <a href="#" class="btn">Get Started</a>
+</section>
+
+<section id="features" class="features">
+  <div class="feature">
+    <h3>Fast</h3>
+    <p>Optimized for speed and performance.</p>
+  </div>
+  <div class="feature">
+    <h3>Responsive</h3>
+    <p>Looks great on all devices.</p>
+  </div>
+  <div class="feature">
+    <h3>Easy</h3>
+    <p>Simple and clean structure.</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <p>© 2026 My Brand | All rights reserved</p>
+</footer>
+
+</body>
+</html>
